@@ -4,10 +4,9 @@
   "description": "A web-based AI client application supporting multiple AI models",
   "main": "index.html",
   "scripts": {
-    "start": "serve .",
-    "build": "echo 'Building static site...'",
     "dev": "serve . -p 3000",
-    "test": "echo 'No tests specified' && exit 0"
+    "build": "node -e \"console.log('No build step needed for static site')\"",
+    "start": "serve ."
   },
   "keywords": [
     "ai",
@@ -34,5 +33,6 @@
   "bugs": {
     "url": ""
   },
-  "homepage": ""
+  "homepage": "",
+  "dependencies": {}
 }

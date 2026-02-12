@@ -35,3 +35,4 @@ build/
 
 # Local storage simulation files
 localStorage.json
+.vercel
