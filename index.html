@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Client - 模型选择</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <!-- 侧边栏 -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2>对话</h2>
+        <button class="btn-new-chat" title="新对话">+</button>
+      </div>
+      <div class="chat-list">
+        <div class="chat-item active">
+          <span class="chat-icon">💬</span>
+          <span class="chat-title">新对话</span>
+        </div>
+      </div>
+      <div class="sidebar-footer">
+        <div class="model-selector">
+          <label>当前模型 <span class="model-status" id="modelStatus"></span></label>
+          <div class="model-dropdown" id="modelDropdown">
+            <button class="model-trigger" id="modelTrigger">
+              <span class="model-icon">✨</span>
+              <span class="model-name" id="currentModel">Claude 3.5 Sonnet</span>
+              <span class="model-arrow">▼</span>
+            </button>
+            <div class="model-menu" id="modelMenu">
+              <div class="model-group">
+                <span class="group-label">Anthropic</span>
+                <div class="model-option" data-model="claude-3-5-sonnet">Claude 3.5 Sonnet</div>
+                <div class="model-option" data-model="claude-3-opus">Claude 3 Opus</div>
+                <div class="model-option" data-model="claude-3-haiku">Claude 3 Haiku</div>
+              </div>
+              <div class="model-group">
+                <span class="group-label">OpenAI</span>
+                <div class="model-option" data-model="gpt-4o">GPT-4o</div>
+                <div class="model-option" data-model="gpt-4-turbo">GPT-4 Turbo</div>
+                <div class="model-option" data-model="gpt-3.5-turbo">GPT-3.5 Turbo</div>
+              </div>
+              <div class="model-group">
+                <span class="group-label">其他</span>
+                <div class="model-option" data-model="deepseek-chat">DeepSeek Chat</div>
+                <div class="model-option" data-model="gemini-pro">Gemini Pro</div>
+              </div>
+            </div>
+          </div>
+          <div class="api-setup">
+            <button class="setup-btn" id="setupApiBtn">⚙️ API 设置</button>
+            <button class="setup-btn" id="toggleLocalMode" title="切换本地/云端模式">💻 使用本地</button>
+            <button class="setup-btn" id="localModelSetup" title="本地模型配置">🔧 本地配置</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 主内容区 -->
+    <main class="main">
+      <div class="chat-header">
+        <h1 id="chatTitle">新对话</h1>
+        <span class="model-badge" id="headerModel">
+          <span class="model-status" id="headerModelStatus"></span>
+          Claude 3.5 Sonnet
+        </span>
+      </div>
+      <div class="chat-messages" id="chatMessages">
+        <div class="welcome-screen">
+          <div class="welcome-icon">🤖</div>
+          <h3>选择一个模型开始对话</h3>
+          <p>在左侧栏选择你想要的 AI 模型，然后在下方输入你的问题。</p>
+          <div class="quick-prompts">
+            <button class="quick-prompt">写一段 Python 代码</button>
+            <button class="quick-prompt">解释这段代码</button>
+            <button class="quick-prompt">代码审查建议</button>
+          </div>
+        </div>
+      </div>
+      <div class="chat-input-area">
+        <div class="input-wrapper">
+          <textarea 
+            id="userInput" 
+            placeholder="输入你的问题... (Shift+Enter 换行)"
+            rows="1"
+          ></textarea>
+          <button class="btn-send" id="sendBtn" title="发送">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
+            </svg>
+          </button>
+        </div>
+        <div class="input-hint">按 Enter 发送，Shift+Enter 换行</div>
+      </div>
+    </main>
+  </div>
+  
+  <!-- API 设置模态框 -->
+  <div class="modal" id="apiModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>API 密钥设置</h2>
+        <button class="close-modal" id="closeModal">&times;</button>
+      </div>
+      <div class="form-group">
+        <label for="anthropicKey">Anthropic (Claude) API Key:</label>
+        <input type="password" id="anthropicKey" placeholder="sk-ant-..." class="api-key-input">
+      </div>
+      <div class="form-group">
+        <label for="openaiKey">OpenAI API Key:</label>
+        <input type="password" id="openaiKey" placeholder="sk-..." class="api-key-input">
+      </div>
+      <div class="form-group">
+        <label for="deepseekKey">DeepSeek API Key:</label>
+        <input type="password" id="deepseekKey" placeholder="sk-..." class="api-key-input">
+      </div>
+      <div class="form-group">
+        <label for="geminiKey">Google Gemini API Key:</label>
+        <input type="password" id="geminiKey" placeholder="AIza..." class="api-key-input">
+      </div>
+      <button class="save-api-btn" id="saveApiBtn">保存设置</button>
+    </div>
+  </div>
+  
+  <!-- 本地模型配置模态框 -->
+  <div class="modal" id="localModelModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>本地模型配置</h2>
+        <button class="close-modal" id="closeLocalModal">&times;</button>
+      </div>
+      <div class="form-group">
+        <label for="localEndpoint">API 端点:</label>
+        <input type="text" id="localEndpoint" placeholder="http://localhost:11434/api/generate" class="api-key-input">
+      </div>
+      <div class="form-group">
+        <label for="localModelName">模型名称:</label>
+        <input type="text" id="localModelName" placeholder="codellama" class="api-key-input">
+      </div>
+      <div class="form-group">
+        <label>可用模型:</label>
+        <div id="availableModels" class="model-list">
+          <p>点击"检测模型"查看可用模型</p>
+        </div>
+      </div>
+      <button class="setup-btn" id="detectModelsBtn" style="margin-bottom: 10px;">🔍 检测模型</button>
+      <button class="save-api-btn" id="saveLocalConfigBtn">保存配置</button>
+    </div>
+  </div>
+  
+  <script src="app.js"></script>
+  <script src="local-model-config.js"></script>
+</body>
+</html>

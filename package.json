@@ -1,0 +1,38 @@
+{
+  "name": "cursor-like-app",
+  "version": "1.0.0",
+  "description": "A web-based AI client application supporting multiple AI models",
+  "main": "index.html",
+  "scripts": {
+    "start": "serve .",
+    "build": "echo 'Building static site...'",
+    "dev": "serve . -p 3000",
+    "test": "echo 'No tests specified' && exit 0"
+  },
+  "keywords": [
+    "ai",
+    "chat",
+    "claude",
+    "openai",
+    "gemini",
+    "deepseek",
+    "ollama",
+    "local-ai"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "serve": "^14.2.0"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": ""
+  },
+  "bugs": {
+    "url": ""
+  },
+  "homepage": ""
+}
